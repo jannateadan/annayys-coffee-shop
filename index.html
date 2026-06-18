@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Annayy's Coffee Shop — Demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="brand">Annayy's Coffee Shop</h1>
+      <nav aria-label="Main navigation">
+        <ul class="nav">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#reservations">Reservations</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><button id="cartToggle" aria-controls="cart" aria-expanded="false">Cart (<span id="cartCount">0</span>)</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero container">
+      <div class="hero-text">
+        <h2>Fresh coffee. Warm atmosphere.</h2>
+        <p>Order ahead, reserve a table, and check our daily specials.</p>
+        <a href="#menu" class="btn">View Menu</a>
+      </div>
+      <img src="assets/coffee-hero.jpg" alt="Coffee cup" class="hero-image" />
+    </section>
+
+    <section id="menu" class="container">
+      <div class="section-header">
+        <h2>Menu</h2>
+        <div class="menu-controls">
+          <select id="categoryFilter" aria-label="Filter by category">
+            <option value="all">All</option>
+          </select>
+          <input id="menuSearch" type="search" placeholder="Search menu..." aria-label="Search menu">
+        </div>
+      </div>
+
+      <div id="menuGrid" class="menu-grid" aria-live="polite"></div>
+    </section>
+
+    <section id="reservations" class="container">
+      <h2>Reservations</h2>
+      <form id="reservationForm" class="form-grid" novalidate>
+        <label>
+          Name
+          <input name="name" required />
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" required />
+        </label>
+        <label>
+          Date
+          <input type="date" name="date" required />
+        </label>
+        <label>
+          Time
+          <input type="time" name="time" required />
+        </label>
+        <label>
+          Party size
+          <input type="number" name="party" min="1" max="20" required />
+        </label>
+        <button type="submit" class="btn">Request Reservation</button>
+        <div id="reservationResult" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <section id="contact" class="container">
+      <h2>Contact</h2>
+      <p>Address, opening hours and embedded map (add your map provider in production).</p>
+    </section>
+  </main>
+
+  <aside id="cart" class="cart" aria-hidden="true">
+    <header class="cart-header">
+      <h3>Your Cart</h3>
+      <button id="closeCart" aria-label="Close cart">×</button>
+    </header>
+    <ul id="cartItems" class="cart-items"></ul>
+    <div class="cart-footer">
+      <div>Total: $<span id="cartTotal">0.00</span></div>
+      <button id="checkoutBtn" class="btn">Checkout (demo)</button>
+    </div>
+  </aside>
+
+  <div id="itemModal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-content" role="document">
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© Annayy's Coffee Shop — Demo project</p>
+    </div>
+  </footer>
+
+  <script src="script.js" type="module"></script>
+</body>
+</html>
